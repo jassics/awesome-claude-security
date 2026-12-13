@@ -146,6 +146,10 @@ This is meant to be a community resource. New domains, roles, skills, and agents
 
 These assets are for **authorized** security testing, defensive security, detection, GRC, education, and CTF use. Skills assume you have permission to test the systems involved. See [CONTRIBUTING.md](CONTRIBUTING.md#scope--ethics).
 
+## About the author
+
+Created by [Sanjeev Jaiswal](https://sanjeevjaiswal.com), an independent security advisor offering [threat modeling](https://sanjeevjaiswal.com/threat-modeling/), [secure code review](https://sanjeevjaiswal.com/secure-code-review/) and AI security architecture. Connect on [LinkedIn](https://www.linkedin.com/in/jassics/).
+
 ## License
 
 [GPL-3.0](LICENSE).
