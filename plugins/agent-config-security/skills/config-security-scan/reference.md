@@ -1,6 +1,6 @@
 # agentscanner — invocation reference
 
-`claude-config-security` is a thin Claude Code skill over **[agentscanner](https://pypi.org/project/agentscanner/)**,
+`agent-config-security` is a thin Claude Code skill over **[agentscanner](https://pypi.org/project/agentscanner/)**,
 a standalone, independently-versioned static scanner for Claude Code / AI-agent
 configuration. This skill **invokes the published CLI** — it does not bundle, vendor,
 or reimplement it, and it does not copy its check catalog. The catalog below is a

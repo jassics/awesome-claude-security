@@ -17,6 +17,8 @@ Recipes:
 5. [Secure a GenAI feature](#5-secure-a-genai-feature)
 6. [Harden a software supply chain](#6-harden-a-software-supply-chain)
 7. [Compliance gap assessment (GRC)](#7-compliance-gap-assessment-grc)
+8. [Secure an AI agent (tools, memory, MCP, multi-agent)](#8-secure-an-ai-agent-tools-memory-mcp-multi-agent)
+9. [Vet a third-party skill, plugin, or MCP server before install](#9-vet-a-third-party-skill-plugin-or-mcp-server-before-install)
 
 ---
 
@@ -138,15 +140,18 @@ security.
 1. `/llm-security:ai-threat-model` — model the LLM/RAG/agent system and its trust
    boundaries.
 2. `/llm-security:owasp-llm-top10` + `/llm-security:prompt-injection-test` — assess
-   against the OWASP LLM Top 10 and test direct/indirect injection.
+   against the OWASP LLM Top 10 (2026) and test direct/indirect injection. Add
+   `/llm-security:llm-red-team-automation` for breadth (promptfoo / garak / PyRIT),
+   then validate its hits manually.
 3. `/rag-security:rag-security-review` + `/rag-security:retrieval-poisoning-test` +
    `/rag-security:vector-store-isolation-test` — if it retrieves.
 4. `/agentic-ai-security:tool-permission-audit` +
    `/agentic-ai-security:autonomy-boundary-test` — if it has tools/agency (excessive
-   agency is LLM06).
+   agency is LLM03:2026). For a real agent, run recipe 8.
 5. `/mlops-security:ml-supply-chain-review` + `/mlops-security:model-serving-security`
    — the model itself: provenance, unsafe deserialization, and inference-endpoint
-   hardening (extraction/inversion).
+   hardening (extraction/inversion). `/mlops-security:ai-bom` records it all as a
+   machine-readable AI-BOM.
 6. `/multimodal-security:multimodal-injection-test` — if it takes images/audio/docs.
 7. `/security-reporting:finding` per issue.
 
@@ -201,6 +206,54 @@ cross-framework crosswalks.
 
 **You get:** a framework gap report where every gap is tied to a business risk, an
 owner, and a remediation path — not just a checklist.
+
+---
+
+## 8. Secure an AI agent (tools, memory, MCP, multi-agent)
+
+**Install:** `/plugin install genai-suite@awesome-claude-security` (or just
+`agentic-ai-security` + `llm-security`). Add `threat-modeling` for MAESTRO.
+
+**Flow:**
+
+1. `/threat-modeling:maestro` (multi-agent) or `/llm-security:ai-threat-model` — map
+   the agent stack: planner, tools, identities, memory, peer agents, approval points.
+2. `/agentic-ai-security:owasp-agentic-top10` — walk ASI01–ASI10 for coverage.
+   It delegates testing to the skills below.
+3. `/agentic-ai-security:tool-permission-audit` + `/agentic-ai-security:autonomy-boundary-test`
+   — least privilege and what runs without a human (ASI02/ASI03/ASI09).
+4. `/agentic-ai-security:mcp-security-review` + `/agentic-ai-security:a2a-security-review`
+   — MCP server trust and agent-to-agent trust (ASI04/ASI07).
+5. `/agentic-ai-security:agent-harness-review` — the runtime: code execution,
+   sandboxing, intermediate-state poisoning (ASI05/ASI06).
+6. `/llm-security:owasp-llm-top10` — the model/app layer underneath (OWASP recommends
+   both lists for agents).
+7. `/security-diagramming:attack-tree` — the worst-case chain from untrusted input to
+   the most damaging reachable action, then `/security-reporting:finding` per issue.
+
+**You get:** an agent assessment mapped to both OWASP lists, with the action chain
+that matters most and the controls that bound it.
+
+---
+
+## 9. Vet a third-party skill, plugin, or MCP server before install
+
+**Install:** `/plugin install agentic-ai-security@awesome-claude-security`; add
+`agent-config-security` for Claude Code packages.
+
+**Flow:**
+
+1. Download the package into an empty directory. Don't install or run it.
+2. `/agentic-ai-security:skill-supply-chain-review` — inventory what can execute,
+   read the instructions as an attacker would, scan for hidden Unicode, compare
+   capability against stated purpose, and check provenance.
+3. `/agent-config-security:config-security-scan` — static scan of the unpacked
+   Claude Code plugin (hooks, MCP, permissions).
+4. Decide: reject, or approve pinned to a hash with restricted permissions and a
+   re-review trigger on update.
+
+**You get:** an install decision with evidence. This is the control that stops
+malicious-skill marketplace campaigns.
 
 ---
 

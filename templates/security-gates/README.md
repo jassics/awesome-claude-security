@@ -64,7 +64,7 @@ A finding this gate flags is the start of triage, not the end:
 - OSV-Scanner hit → `sast-sca:sca-review` for reachability/fix-version guidance.
 - Checkov/IaC hit → `infrastructure-security:iac-security-review`.
 - If the repo itself ships Claude Code config (`.claude/`, `.mcp.json`, agents/skills)
-  → `claude-config-security:config-security-scan` for that surface specifically
+  → `agent-config-security:config-security-scan` for that surface specifically
   (this gate does not scan Claude Code configuration).
 
 For the full rationale behind *which* gates to run and how to design pipeline

@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "genai-suite",
   "description": "Domain suite: one-shot install of the GenAI / AI-security plugins (LLM, RAG, agentic, multimodal, MLOps).",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": { "name": "Jassics", "email": "jassics@gmail.com" },
   "license": "GPL-3.0",
   "keywords": ["suite", "bundle", "genai", "ai-security", "llm", "rag", "agentic", "mlops"],

@@ -35,7 +35,7 @@ reimplementing them.
 5. **IaC** — if Terraform/CloudFormation/Kubernetes manifests changed, cross-ref
    `infrastructure-security:iac-security-review`.
 6. **Claude/agent config** — if `.claude/`, `.mcp.json`, or an agent/skill
-   definition changed, cross-ref `claude-config-security:config-security-scan`
+   definition changed, cross-ref `agent-config-security:config-security-scan`
    (a misconfigured AI-agent setup is itself an attack surface).
 7. **Aggregate.** Any confirmed live secret, or any HIGH+ finding from the above
    → **BLOCK**. Everything else → **PASS with warnings** (list them, don't block).
@@ -50,7 +50,7 @@ immediately.
 # Notes
 
 This is deliberately a thin orchestrator over `sast-sca`, `infrastructure-security`,
-and `claude-config-security` — it owns no scanning logic of its own. It's also
+and `agent-config-security` — it owns no scanning logic of its own. It's also
 the diff-scoped, multi-language, Claude-session-only counterpart to
 `secure-coding`'s narrower but *enforced* Python/React git hooks — install both;
 this gate catches what the hooks don't cover (other languages, SCA, IaC), and

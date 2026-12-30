@@ -33,7 +33,7 @@ The catalog in `.claude-plugin/marketplace.json` only lists plugins that actuall
 | `threat-intelligence` | ✅ |
 | `vulnerability-management` | ✅ |
 | `supply-chain-security` | ✅ |
-| `claude-config-security` (drives the [`agentscanner`](https://pypi.org/project/agentscanner/) CLI) | ✅ |
+| `agent-config-security` (drives the [`agentscanner`](https://pypi.org/project/agentscanner/) CLI) | ✅ |
 
 ## GenAI
 
@@ -102,6 +102,29 @@ for each bundle's intended members.
 - **Integrations**: Jira, Confluence, Google Drive (and later Slack, GitHub, ServiceNow) wired through MCP so every reporting/diagram skill can publish where teams already work.
 - **Knowledge packs**: versioned reference data (frameworks, mappings) shared via `security-knowledge` so skills stay consistent and current.
 - **Executive layer**: CISO/CTO decks, strategy planning, risk quantification — built on `security-reporting` + `security-diagramming`.
+
+## Next (planned)
+
+Gaps identified from the late-2026 AI-security landscape and from practitioner
+workflows. ⬜ = open for contributors.
+
+| Item | Where | Why | Status |
+| --- | --- | --- | --- |
+| OWASP Agentic Top 10 (ASI01–ASI10) assessment | `agentic-ai-security:owasp-agentic-top10` | Published Dec 2025; standard reference for agent reviews | ✅ |
+| Third-party skill / plugin / MCP package vetting | `agentic-ai-security:skill-supply-chain-review` | 2026 malicious-skill marketplace campaigns | ✅ |
+| Automated LLM red-teaming (promptfoo / garak / PyRIT) | `llm-security:llm-red-team-automation` | Breadth + regression for injection testing | ✅ |
+| AI Bill of Materials | `mlops-security:ai-bom` | AI supply-chain transparency; audit/regulatory evidence | ✅ |
+| OWASP LLM Top 10 **2026** renumbering + crosswalk | `llm-security`, `security-knowledge` | 2026 edition renumbered 8 of 10 categories | ✅ |
+| Rename `claude-config-security` → `agent-config-security` | catalog | `claude-` prefix is now reserved; failed `claude plugin validate --strict` | ✅ |
+| Migrate `web-app-security` to OWASP Top 10:2025 | `web-app-security` | Still assesses against 2021; `security-knowledge` already lists 2025 | ⬜ |
+| AI incident response playbooks (prompt-injection incident, poisoned memory/RAG, compromised MCP server, agent credential revocation) | `dfir` | IR teams lack AI-specific containment steps | ⬜ |
+| Detections for AI/agent telemetry (LLM gateway, tool-call and MCP logs) | `detection-engineering` | ASI10 rogue-agent detection; ATLAS-mapped analytics | ⬜ |
+| Shadow-AI & AI-asset discovery (unsanctioned AI apps, MCP servers, API keys) | `grc` / `ciso-toolkit` | Inventory is the first control for AI governance | ⬜ |
+| AI vendor / third-party model risk assessment | `grc` | Procurement questionnaires for AI providers | ⬜ |
+| Computer-use / browser-agent security testing | `agentic-ai-security` | Screen- and web-borne injection into acting agents | ⬜ |
+| `ai-red-teamer` role bundle | role | Composes `genai-suite` + `ai-safety:safety-red-team` + reporting | ⬜ |
+| Knowledge-pack freshness: "last verified" dates on `reference.md` files + CI staleness warning | `scripts/` | Framework editions now change yearly | ⬜ |
+| Plugin icons | all plugins | `claude plugin validate` warns ICON_MISSING; needed for directory listing | ⬜ |
 
 ## How to claim work
 

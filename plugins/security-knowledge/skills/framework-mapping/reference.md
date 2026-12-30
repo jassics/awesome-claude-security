@@ -74,6 +74,28 @@ D3FEND IDs as approximate if you're not certain — confirm against the current
 d3fend.mitre.org taxonomy for precision-critical work (e.g. detection engineering
 rule justification, control-gap audits).
 
+## AI / GenAI frameworks
+
+Status as of late 2026. These move fast: confirm the edition before citing.
+
+| Framework | What it's for | Cite as |
+| --- | --- | --- |
+| **MITRE ATLAS** | ATT&CK-style adversary tactics/techniques against AI/ML systems. Through 2026 releases it added a large set of **AI-agent** techniques (context poisoning, memory manipulation, poisoned agent tools, exposed AI services) and the first mitigations that bound an agent's own authority. | `AML.Txxxx` technique / `AML.Mxxxx` mitigation, with release version (date-based, e.g. `v2026.09`). Look up IDs at atlas.mitre.org or the `mitre-atlas/atlas-data` repo. Don't cite an ID from memory. |
+| **OWASP LLM Top 10 (2026)** / **Agentic Top 10 (2026)** | Risk categories for LLM apps / agentic apps. | `LLM03:2026`, `ASI06` (see `owasp-reference`). |
+| **NIST AI RMF 1.0 (AI 100-1)** | Govern / Map / Measure / Manage AI risk program. | Function + subcategory, e.g. `MEASURE 2.7`. |
+| **NIST AI 600-1** | GenAI Profile of the AI RMF: 12 GenAI risks (e.g. confabulation, information security, data privacy, CBRN information) with suggested actions. | `AI 600-1` + risk name. |
+| **NIST COSAiS** | SP 800-53 control **overlays** for AI systems (predictive, generative, single- and multi-agent use cases). Still in draft/development, so cite as draft and map to 800-53 controls (e.g. `AC-6` least privilege for agent identities). | `SP 800-53 <control>` + "COSAiS draft overlay". |
+| **ISO/IEC 42001:2023** | Certifiable AI management system (AIMS), the ISO 27001 analogue for AI governance. Annex A has AI-specific controls. | `ISO/IEC 42001 A.x`. |
+| **EU AI Act** | Risk-tiered regulation. Prohibitions since Feb 2025, GPAI obligations since Aug 2025, Art. 50 transparency since 2 Aug 2026. **Digital Omnibus (2026)** moved stand-alone Annex III high-risk obligations to **2 Dec 2027** and Annex I product-embedded AI to **2 Aug 2028**. | Article number, e.g. `EU AI Act Art. 9`. |
+| **CSA AI Controls Matrix (AICM)** | Cloud-style control matrix for AI. Maps to ISO 42001 and the AI RMF. | AICM control ID. |
+| **Google SAIF / CoSAI** | Industry secure-AI frameworks and workstream guidance (supply chain, agentic, defender). | Framework + element name. |
+
+AI crosswalk shortcuts: an LLM/agent finding usually cites **OWASP (risk category) +
+ATLAS (technique) + CWE (root weakness, e.g. CWE-1427 prompt injection where
+applicable)**. Control language cites **AI RMF / ISO 42001 / 800-53 (via COSAiS)**.
+OWASP's GenAI Security Industry Framework Crosswalk (Sep 2026) maps the GenAI lists
+to controls.
+
 ## Crosswalk pointers
 
 - **800-53 ↔ CSF**: NIST provides subcategory-to-control mappings (and OLIR catalog).

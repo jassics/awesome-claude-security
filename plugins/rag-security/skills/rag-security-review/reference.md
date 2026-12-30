@@ -1,7 +1,7 @@
 # Reference: RAG security review
 
 Per-stage checks and mitigations for `rag-security-review`. Maps to the OWASP Top
-10 for LLM Applications (LLM02 disclosure, LLM04 poisoning, LLM08 vector/embedding).
+10 for LLM Applications (LLM02:2026 disclosure, LLM05:2026 poisoning, LLM09:2026 vector/embedding).
 
 ## 1. Ingestion
 
@@ -53,11 +53,11 @@ Per-stage checks and mitigations for `rag-security-review`. Maps to the OWASP To
 - [ ] Does output echo sensitive context (other users' data, secrets)?
 - [ ] Is output sanitized before it hits downstream sinks (HTML, code, queries)?
 - **Mitigations:** require and verify citations; output filtering for sensitive data;
-  treat output as untrusted downstream (see `llm-security` LLM05).
+  treat output as untrusted downstream (see `llm-security` LLM10:2026).
 
 ## Cross-cutting
 
-- Cost/availability: bound retrieval volume and query rate (LLM10).
+- Cost/availability: bound retrieval volume and query rate (LLM06:2026).
 - Logging: record retrieval decisions for audit and abuse detection.
 - Multi-tenant: test as user A trying to reach user B's data — the highest-impact
   RAG failure.

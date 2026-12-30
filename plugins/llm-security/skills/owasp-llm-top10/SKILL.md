@@ -17,10 +17,11 @@ findings (or "not applicable / mitigated") and prioritized mitigations.
    sources (RAG/tools), user input paths, output sinks, and what privileges the
    LLM and its tools hold. A quick `ai-threat-model` pass helps here.
 2. **Walk each category** (see `reference.md` for the full LLM Top 10 with checks
-   and mitigations): prompt injection, sensitive information disclosure, supply
-   chain, data/model poisoning, improper output handling, excessive agency,
-   system-prompt leakage, vector/embedding weaknesses, misinformation, and
-   unbounded consumption.
+   and mitigations, 2026 edition): prompt injection, sensitive information
+   disclosure, excessive agency, supply chain, data/model poisoning, unbounded
+   consumption, misinformation, hidden context exposure, vector/embedding
+   weaknesses, and improper output handling. Cite IDs with the year suffix
+   (`LLM03:2026`); `reference.md` has a 2025→2026 crosswalk for older reports.
 3. **For each**: state applicability, evidence/observation, severity, and the
    specific mitigation. Use `prompt-injection-test` to substantiate injection
    findings rather than asserting them.
@@ -53,8 +54,9 @@ mitigations. Keep testing authorized and within the app's intended scope. Excess
 agency and improper output handling are the categories most often missed — give
 them explicit attention.
 
-The Top 10 increasingly folds in agentic risk (LLM06 Excessive Agency and
-related entries) as apps move from single-turn chat to tool-using agents. For
-MCP-specific and multi-tool agent trust-boundary review, see
-`agentic-ai-security:mcp-security-review`; for the full agent threat model see
-`agentic-ai-security:agent-security-review`.
+If the app has tools, memory, or multiple agents, also run
+`agentic-ai-security:owasp-agentic-top10` (ASI01–ASI10): OWASP recommends using
+the LLM and Agentic lists together, and LLM03:2026 Excessive Agency points to
+ASI02/ASI03/ASI08 for the agentic forms. For MCP-specific and multi-tool agent
+trust-boundary review, see `agentic-ai-security:mcp-security-review`; for the
+full agent threat model see `agentic-ai-security:agent-security-review`.

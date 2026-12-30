@@ -4,7 +4,7 @@ _Last updated: 2026-06-28_
 
 This privacy policy covers the **awesome-claude-security** Claude Code plugin
 marketplace and all plugins distributed from it (including
-`claude-config-security`).
+`agent-config-security`).
 
 ## Summary
 
@@ -26,7 +26,7 @@ and no tracking.
 ## Third-party tools
 
 Some plugins invoke independent, open-source command-line tools that you install
-and run yourself — for example, `claude-config-security` drives the
+and run yourself — for example, `agent-config-security` drives the
 [`agentscanner`](https://pypi.org/project/agentscanner/) CLI (Apache-2.0).
 
 - These tools also run **locally** and are configured to read your files as data

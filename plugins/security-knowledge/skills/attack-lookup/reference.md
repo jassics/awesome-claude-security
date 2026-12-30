@@ -62,3 +62,14 @@ not listed here, or to confirm sub-technique structure, check **attack.mitre.org
   in context.
 - Pair with **D3FEND** for defensive countermeasure mapping and **CAR**/Sigma for
   analytics; route coverage analysis to `detection-engineering`.
+
+## AI systems → MITRE ATLAS, not ATT&CK
+
+Attacks on models, LLM apps, and AI agents (prompt injection, poisoning, model
+extraction, agent context/memory poisoning, malicious agent tools/MCP servers)
+belong in **MITRE ATLAS** (`AML.Txxxx`), which mirrors ATT&CK's tactic/technique
+structure. ATLAS releases are date-versioned (e.g. `v2026.09`) and expanded heavily
+for AI agents through 2026. Fetch IDs from atlas.mitre.org or `mitre-atlas/atlas-data`
+rather than citing from memory. Tag the surrounding conventional intrusion steps
+(initial access, exfiltration over C2, and so on) in ATT&CK as usual. A single
+incident often needs both.

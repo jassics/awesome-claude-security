@@ -11,7 +11,7 @@ description: >-
 
 A structured RAG security assessment that walks each pipeline stage, names the
 risks present, and maps mitigations — bridging into the OWASP LLM Top 10
-(especially LLM04 poisoning and LLM08 vector/embedding weaknesses).
+(especially LLM05:2026 poisoning and LLM09:2026 vector/embedding weaknesses).
 
 # Pipeline stages to assess (see `reference.md` for checks per stage)
 

@@ -24,7 +24,7 @@ Everything installs **à la carte** — one repo, but you install only the plugi
 
 Prefer a ready-made stack? Install a **bundle** and it auto-pulls its parts: a **role bundle** like `pentester`, or a **domain suite** like `genai-suite`. Granular and bundled both come from the same catalog — see [docs/BUNDLES.md](docs/BUNDLES.md).
 
-> **Stable: [`v1.1.0`](https://github.com/jassics/awesome-claude-security/releases/latest).** The marketplace, taxonomy, templates, and a full first wave of 45 plugins (110 skills) are shipped and installable — see the [roadmap](docs/ROADMAP.md) for what's next. This is a **community** project; it is not affiliated with or endorsed by Anthropic. Contributions welcome — see [CONTRIBUTING](CONTRIBUTING.md).
+> **Stable: [`v1.1.0`](https://github.com/jassics/awesome-claude-security/releases/latest).** The marketplace, taxonomy, templates, and a full first wave of 45 plugins (114 skills) are shipped and installable — see the [roadmap](docs/ROADMAP.md) for what's next. This is a **community** project; it is not affiliated with or endorsed by Anthropic. Contributions welcome — see [CONTRIBUTING](CONTRIBUTING.md).
 
 ## Quick install
 
@@ -37,11 +37,11 @@ In any Claude Code session:
 
 Then invoke a skill, e.g. `/llm-security:owasp-llm-top10`, or just describe your task and let Claude pick the right skill/agent. Full instructions: [docs/INSTALL.md](docs/INSTALL.md).
 
-**New here?** [docs/RECIPES.md](docs/RECIPES.md) shows end-to-end workflows — web pentest, incident response, vuln triage, design review, securing a GenAI feature — each chaining the right skills (and role bundles ship a one-shot command, e.g. `/pentester:engagement`).
+**New here?** [docs/RECIPES.md](docs/RECIPES.md) shows end-to-end workflows — web pentest, incident response, vuln triage, design review, securing a GenAI feature or an AI agent, vetting a third-party skill — each chaining the right skills (and role bundles ship a one-shot command, e.g. `/pentester:engagement`).
 
 ## What's inside
 
-Plugins are grouped into four buckets (see the full [taxonomy](docs/TAXONOMY.md)):
+Plugins are grouped into buckets (see the full [taxonomy](docs/TAXONOMY.md)):
 
 | Bucket | What it is | Examples |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ Plugins are grouped into four buckets (see the full [taxonomy](docs/TAXONOMY.md)
 | **AI safety** | Preventing AI systems from causing harm (a *distinct* discipline — [see why](docs/TAXONOMY.md#ai-security-vs-ai-safety)) | `ai-safety`, `ai-safety-engineer` |
 | **Role** | Persona bundles that combine domains + workflow | `pentester`, `ai-safety-engineer`, security analyst, engineer, architect, GRC, blue team, SOC/SIEM, CISO/CTO |
 
-### Shipped today (45 plugins, 110 skills)
+### Shipped today (45 plugins, 114 skills)
 
 **Core**
 1. [`security-diagramming`](plugins/security-diagramming/) (attack trees, DFDs, architecture diagrams, mindmaps, infographics)
@@ -75,15 +75,15 @@ Plugins are grouped into four buckets (see the full [taxonomy](docs/TAXONOMY.md)
 13. [`threat-intelligence`](plugins/threat-intelligence/) (CTI lifecycle, IOC enrichment, actor profiling)
 14. [`vulnerability-management`](plugins/vulnerability-management/) (triage, CVSS/EPSS/KEV prioritization, remediation SLAs)
 15. [`supply-chain-security`](plugins/supply-chain-security/) (dependency trust, SLSA/Sigstore provenance, CI/CD integrity)
-16. [`claude-config-security`](plugins/claude-config-security/) (audit the Claude Code config itself — hooks/MCP/permissions/skills — via the [`agentscanner`](https://pypi.org/project/agentscanner/) CLI).
+16. [`agent-config-security`](plugins/agent-config-security/) (audit the Claude Code config itself — hooks/MCP/permissions/skills — via the [`agentscanner`](https://pypi.org/project/agentscanner/) CLI).
 17. [`secure-coding`](plugins/secure-coding/) (Python/React outdated-function + secret/credential enforcement, git-hook blocking)
 
 **GenAI security**
-1. [`llm-security`](plugins/llm-security/) (OWASP LLM Top 10, prompt injection)
+1. [`llm-security`](plugins/llm-security/) (OWASP LLM Top 10 2026, prompt injection, automated red-teaming with promptfoo/garak/PyRIT)
 2. [`rag-security`](plugins/rag-security/) (retrieval poisoning, isolation)
-3. [`agentic-ai-security`](plugins/agentic-ai-security/) (tool-permission audit, autonomy boundaries, MCP/agent-harness/A2A security)
+3. [`agentic-ai-security`](plugins/agentic-ai-security/) (OWASP Agentic Top 10, tool-permission audit, autonomy boundaries, MCP/agent-harness/A2A security, skill/plugin supply-chain vetting)
 4. [`multimodal-security`](plugins/multimodal-security/) (cross-modal injection)
-5. [`mlops-security`](plugins/mlops-security/) (ML supply chain, pipeline security, model serving).
+5. [`mlops-security`](plugins/mlops-security/) (ML supply chain, AI-BOM, pipeline security, model serving).
 
 **AI safety** *(≠ security — [see why](docs/TAXONOMY.md#ai-security-vs-ai-safety))*
 1. [`ai-safety`](plugins/ai-safety/) (harm modeling, safety evals, responsible red-team, bias/fairness, guardrails, RAI governance).
@@ -112,7 +112,7 @@ Plugins are grouped into four buckets (see the full [taxonomy](docs/TAXONOMY.md)
 4. [`blueops-suite`](plugins/blueops-suite/) (detection+dfir+threat-intel)
 5. [`ai-safety-suite`](plugins/ai-safety-suite/) (safety + GenAI security together).
 
-The [roadmap](docs/ROADMAP.md) is fully shipped — see it for how the buckets fit together and where the project goes next.
+The first wave on the [roadmap](docs/ROADMAP.md) is shipped. Its **Next** section lists open, researched work (AI incident response, agent telemetry detections, shadow-AI discovery, and more) for contributors.
 
 > **Security vs. safety:** the GenAI plugins protect AI systems from *attackers*; `ai-safety` prevents AI systems from *causing harm* even absent an attacker. They're complementary — most AI features need both.
 
@@ -122,7 +122,7 @@ Several features are designed to be shared across every plugin:
 
 - **Diagrams & visuals** — Excalidraw diagrams, mindmaps, attack trees, and infographics via `security-diagramming`.
 - **Reporting** — repeatable report generation via `security-reporting`, from a single finding to a board deck.
-- **Integrations** — push findings, reports, and diagrams to Jira, Confluence, and Google Drive (roadmap: `security-integrations`, leveraging the matching MCP servers).
+- **Integrations** — push findings, reports, and diagrams to Jira, Confluence, and Google Drive via `security-integrations`, using the matching MCP servers.
 
 ## Repository layout
 

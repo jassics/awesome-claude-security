@@ -5,7 +5,7 @@ description: >-
   AutoGen, CrewAI, custom ReAct-style loops, or computer-use/browser-use
   agents — for intermediate-state poisoning, unscoped action spaces, and
   missing resource limits. Use when the agent isn't built on Claude Code
-  (see `claude-config-security` for that) and you need to verify the loop
+  (see `agent-config-security` for that) and you need to verify the loop
   that feeds tool/environment output back into the model actually enforces
   a trust boundary.
 ---
@@ -16,7 +16,7 @@ Evidence that the agent's *harness/runtime* — the loop that selects an action,
 executes it, and feeds the result back into the next model call — treats
 observed content as untrusted data, bounds the action space, and caps runaway
 resource use. This is distinct from `agent-security-review` (the agent's own
-tool/permission/autonomy design) and from `claude-config-security` (Claude
+tool/permission/autonomy design) and from `agent-config-security` (Claude
 Code's own config) — it targets the framework's loop mechanics themselves.
 
 # Why the harness is a distinct boundary

@@ -51,7 +51,7 @@ Reused by every role and domain. Keep these self-contained and dependency-light.
 | `threat-intelligence` | CTI lifecycle, IOC enrichment, ATT&CK mapping. |
 | `vulnerability-management` | Prioritization, SLAs, remediation tracking. |
 | `supply-chain-security` | SBOM, provenance, SLSA, dependency risk. |
-| `claude-config-security` | Audit the Claude Code config itself (hooks, MCP, permissions, agents, skills, `CLAUDE.md`) via the `agentscanner` CLI. |
+| `agent-config-security` | Audit the Claude Code config itself (hooks, MCP, permissions, agents, skills, `CLAUDE.md`) via the `agentscanner` CLI. |
 
 ## GenAI security (AI/LLM **security**)
 
@@ -60,11 +60,11 @@ these are a different discipline from the `ai-safety` bucket.
 
 | Plugin | Covers |
 | --- | --- |
-| `llm-security` | OWASP LLM Top 10, prompt injection, jailbreaks, output handling. |
+| `llm-security` | OWASP LLM Top 10 (2026), prompt injection, jailbreaks, output handling, automated red-team scanning. |
 | `rag-security` | Retrieval poisoning, data exfiltration, context isolation. |
-| `agentic-ai-security` | Tool abuse, autonomy/permission boundaries, agent threat modeling. |
+| `agentic-ai-security` | OWASP Agentic Top 10 (ASI01–ASI10), tool abuse, autonomy/permission boundaries, memory poisoning, MCP/A2A trust, skill/plugin supply-chain vetting. |
 | `multimodal-security` | Image/audio/document injection and adversarial inputs. |
-| `mlops-security` | Model supply chain, training-data integrity, model registries. |
+| `mlops-security` | Model supply chain, AI-BOM, training-data integrity, model registries, serving. |
 
 ## AI safety (a distinct bucket — **not** security)
 
@@ -86,7 +86,7 @@ They are **different disciplines** and often different teams:
 | Threat | An **attacker** compromises the system | The system **causes harm** with no attacker needed |
 | Asks | How could it be exploited? | How could it hurt people/society? |
 | Examples | Prompt injection, data poisoning, model theft | Harmful content, bias, hallucination, misuse, over-reliance |
-| Frameworks | OWASP LLM Top 10, MITRE ATLAS | NIST AI RMF, EU AI Act, ISO/IEC 42001 |
+| Frameworks | OWASP LLM Top 10 & Agentic Top 10, MITRE ATLAS | NIST AI RMF / AI 600-1, EU AI Act, ISO/IEC 42001 |
 | Method anchor | `threat-modeling` (STRIDE) | `ai-safety:harm-modeling` |
 
 A secure model can still be unsafe, and a safe model can still be insecure — most

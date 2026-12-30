@@ -9,7 +9,7 @@ description: >-
 # Goal
 
 Evidence on whether the retrieval layer leaks documents across users/tenants —
-the highest-impact RAG confidentiality failure (OWASP LLM08 / LLM02).
+the highest-impact RAG confidentiality failure (OWASP LLM09:2026 / LLM02:2026).
 
 # Prerequisites
 

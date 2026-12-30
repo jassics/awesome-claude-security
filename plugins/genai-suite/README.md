@@ -21,10 +21,10 @@ which you can also install on its own.
 | `rag-security` | ✅ included |
 | `agentic-ai-security` | ✅ included |
 | `multimodal-security` | ✅ included |
-| `mlops-security` | ⬜ added on release |
+| `mlops-security` | ✅ included |
 
-As each member plugin ships, it's added to this suite's `dependencies`; existing
-suite users receive it automatically on `/plugin update`.
+New member plugins are added to this suite's `dependencies`; existing suite users
+receive them automatically on `/plugin update`.
 
 ## Note on scope
 

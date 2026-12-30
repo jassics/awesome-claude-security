@@ -24,6 +24,7 @@ and app-level risk) and handles how models are built, shipped, and served.
 | --- | --- |
 | `/mlops-security:ml-supply-chain-review` | Provenance/integrity of models & datasets; unsafe deserialization (pickle), untrusted sources, signing. |
 | `/mlops-security:ml-pipeline-security-review` | Training/MLOps pipeline: data poisoning, feature-store/registry access, secrets, lineage. |
+| `/mlops-security:ai-bom` | Build/review an AI Bill of Materials (CycloneDX ML-BOM / SPDX 3.0 AI): models, datasets, prompts, agent tools, provenance, hashes, licenses. |
 | `/mlops-security:model-serving-security` | Inference endpoint hardening: authn/z, rate limits, model extraction/inversion/membership inference. |
 
 ## Pairs well with

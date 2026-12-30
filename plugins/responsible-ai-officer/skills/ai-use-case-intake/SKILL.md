@@ -43,5 +43,26 @@ org's AI inventory.
 
 Classify the risk tier first — it sets how much rigor everything else needs, and it
 catches prohibited uses before effort is spent. Keep the register current; intake
-is the front door of the governance program, not a one-time form. Verify current EU
-AI Act / NIST AI RMF text and any sector rules.
+is the front door of the governance program, not a one-time form.
+
+**EU AI Act timeline (as amended by the 2026 Digital Omnibus).** Record the date each
+obligation applies to the use case, not just the tier:
+
+| Obligation | Applies from |
+| --- | --- |
+| Prohibited practices | 2 Feb 2025 |
+| General-purpose AI (GPAI) model obligations | 2 Aug 2025 (GPAI fines from 2 Aug 2026) |
+| Art. 50 transparency (disclose AI interaction, label synthetic content) | 2 Aug 2026 |
+| High-risk, stand-alone (Annex III areas, e.g. employment, credit, education) | 2 Dec 2027 |
+| High-risk, embedded in regulated products (Annex I) | 2 Aug 2028 |
+
+The deferral moves deadlines but not the obligations themselves. High-risk use cases
+starting now should build risk management, data governance, logging, human
+oversight, and technical documentation into the design rather than retrofit them.
+Verify current EU AI Act text (EUR-Lex), harmonised-standard status, NIST AI RMF /
+AI 600-1, and any sector or national rules before relying on a date.
+
+For the security side of high-risk or agentic use cases, require an
+`llm-security:ai-threat-model` and, where the system has tools or memory, an
+`agentic-ai-security:owasp-agentic-top10` pass as intake conditions. Require an
+`mlops-security:ai-bom` as part of technical documentation.

@@ -2,9 +2,10 @@
 name: framework-mapping
 description: >-
   Map a finding, control, or requirement across security frameworks — CWE, NIST CSF
-  & SP 800-53, CIS Controls, ISO/IEC 27001 — so one piece of work can be expressed in
-  whichever framework the audience uses. Use when a finding needs a CWE, or when
-  aligning controls/gaps across compliance frameworks.
+  & SP 800-53, CIS Controls, ISO/IEC 27001, and AI frameworks (MITRE ATLAS, NIST AI
+  RMF / AI 600-1, ISO/IEC 42001, EU AI Act) — so one piece of work can be expressed
+  in whichever framework the audience uses. Use when a finding needs a CWE or ATLAS
+  ID, or when aligning controls/gaps across compliance or AI-governance frameworks.
 ---
 
 # Goal

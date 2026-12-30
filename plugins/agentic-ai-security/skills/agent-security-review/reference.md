@@ -1,8 +1,8 @@
 # Reference: agentic AI security
 
-Checks and mitigations for `agent-security-review`. Aligns with OWASP LLM06
-(Excessive Agency), the OWASP Agentic Security initiative threat taxonomy, and
-MITRE ATLAS. Verify against the latest published sources.
+Checks and mitigations for `agent-security-review`. Aligns with OWASP LLM03:2026
+(Excessive Agency), the OWASP Top 10 for Agentic Applications 2026 (ASI01–ASI10;
+see `owasp-agentic-top10`), and MITRE ATLAS. Verify against the latest published sources.
 
 ## 1. Tools & permissions
 
@@ -48,7 +48,7 @@ MITRE ATLAS. Verify against the latest published sources.
 - **Mitigations:** authenticate inter-agent messages; least privilege per agent;
   don't let one agent inherit another's authority; validate delegated requests.
 
-## 6. Resource & cost (LLM10)
+## 6. Resource & cost (LLM06:2026)
 
 - [ ] Loop/recursion guards; max tool calls per task; timeouts.
 - [ ] Denial-of-wallet protection on expensive tools/models.

@@ -28,7 +28,7 @@ There is no default cap on agent turns. An agent with no `maxTurns` (or an
 invalid one — non-integer, zero, negative) runs until it finishes on its own
 — fine for a well-scoped task, but a real risk for an open-ended prompt, a
 runaway loop, unexpected cost, or an unattended CI/CD invocation that never
-terminates (OWASP LLM10 Unbounded Consumption). Worse when combined with
+terminates (OWASP LLM06:2026 Unbounded Consumption). Worse when combined with
 `permissionMode: bypassPermissions`/`acceptEdits` (no one approves its
 actions) or `background: true` (no one is watching it run) — either alone is
 risky, together they compound. A hook or stdio MCP server with no `timeout`

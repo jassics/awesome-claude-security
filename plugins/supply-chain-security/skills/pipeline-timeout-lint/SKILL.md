@@ -80,7 +80,7 @@ the fix to apply. Not a full report — for pipeline tampering/trust risk use
 - This is a small bundled script (`scripts/pipeline-timeout-lint.py`), not an
   external tool invocation — it parses workflow YAML as data only and never
   executes anything in it.
-- Pairs with `claude-config-security:agent-safety-lint` (same pattern applied
+- Pairs with `agent-config-security:agent-safety-lint` (same pattern applied
   to Claude Code agent/hook/MCP config instead of CI pipelines) and
   `agentic-ai-security:agent-harness-review` (iteration/budget caps for
   agents you build, a different execution surface entirely).

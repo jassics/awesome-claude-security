@@ -24,7 +24,7 @@ is unsafe.
 4. **Provenance & moderation** — is media source tracked; does safety/moderation
    run on extracted content and on the raw media?
 5. **Output handling** — where do generations and any extracted data flow
-   downstream (see `llm-security` LLM05).
+   downstream (see `llm-security` LLM10:2026).
 6. **Privacy** — sensitive content in images/docs (PII, faces, IDs); retention.
 
 # Steps

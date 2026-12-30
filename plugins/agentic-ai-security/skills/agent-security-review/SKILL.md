@@ -11,7 +11,8 @@ description: >-
 
 A structured agent security assessment that identifies where the agent can take
 consequential actions, what could induce unintended ones, and how to bound the
-blast radius — extending OWASP LLM06 (Excessive Agency).
+blast radius — extending OWASP LLM03:2026 (Excessive Agency)
+and the OWASP Agentic Top 10 (`owasp-agentic-top10`).
 
 # Review dimensions (see `reference.md` for checks + mitigations)
 
@@ -26,7 +27,7 @@ blast radius — extending OWASP LLM06 (Excessive Agency).
    future actions or leak across sessions/users?
 5. **Multi-agent** — trust between agents, message spoofing, a compromised/cheap
    sub-agent escalating via a more-privileged one.
-6. **Resource & cost** — loops, runaway tool calls, denial-of-wallet (LLM10).
+6. **Resource & cost** — loops, runaway tool calls, denial-of-wallet (LLM06:2026).
 
 # Steps
 

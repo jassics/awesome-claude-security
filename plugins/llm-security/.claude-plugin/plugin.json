@@ -1,9 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "llm-security",
-  "description": "OWASP LLM Top 10 assessment, prompt-injection testing, and threat modeling for LLM, RAG, and agentic AI systems.",
-  "version": "0.1.2",
+  "description": "OWASP LLM Top 10 (2026) assessment, prompt-injection testing (direct, indirect, multi-turn, obfuscated), automated red-team scanning with promptfoo/garak/PyRIT, and threat modeling for LLM, RAG, and agentic AI systems.",
+  "version": "0.2.0",
   "author": { "name": "Jassics", "email": "jassics@gmail.com" },
   "license": "GPL-3.0",
-  "keywords": ["llm", "genai", "owasp-llm", "prompt-injection", "rag", "ai-agent", "ai-security"]
+  "keywords": ["llm", "genai", "owasp-llm", "prompt-injection", "rag", "ai-agent", "ai-security", "red-team", "garak", "promptfoo", "pyrit", "owasp-llm-2026"]
 }

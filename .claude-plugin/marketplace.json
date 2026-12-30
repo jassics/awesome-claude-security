@@ -8,7 +8,7 @@
   },
   "metadata": {
     "description": "Claude Code skills, agents, and tooling for cybersecurity and GenAI security work.",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "pluginRoot": "./plugins"
   },
   "plugins": [
@@ -39,9 +39,9 @@
     {
       "name": "security-knowledge",
       "source": "./plugins/security-knowledge",
-      "description": "Shared reference packs for consistent mapping: MITRE ATT&CK lookup, OWASP Top 10 families (Web/API/LLM/Mobile), and cross-framework crosswalks (CWE, NIST, CIS, ISO 27001).",
+      "description": "Shared reference packs for consistent mapping: MITRE ATT&CK/D3FEND lookup (with ATLAS pointers), OWASP Top 10 families (Web 2025 / API / LLM 2026 / Agentic 2026 / Mobile), ASVS, and crosswalks across CWE, NIST, CIS, ISO 27001, and AI frameworks (NIST AI RMF/600-1, ISO 42001, EU AI Act).",
       "category": "core",
-      "keywords": ["reference", "mitre-attack", "owasp", "cwe", "nist", "iso-27001", "mapping"],
+      "keywords": ["reference", "mitre-attack", "mitre-atlas", "owasp", "owasp-agentic", "cwe", "nist", "iso-27001", "iso-42001", "eu-ai-act", "mapping"],
       "license": "GPL-3.0"
     },
     {
@@ -173,8 +173,8 @@
       "license": "GPL-3.0"
     },
     {
-      "name": "claude-config-security",
-      "source": "./plugins/claude-config-security",
+      "name": "agent-config-security",
+      "source": "./plugins/agent-config-security",
       "description": "Static security review of a Claude Code / AI-agent configuration (settings, permissions, hooks, MCP servers, agents, skills, CLAUDE.md) via the agentscanner CLI: scan, triage, harden.",
       "category": "domain",
       "keywords": ["claude-code", "agentscanner", "config-security", "hooks", "mcp", "permissions", "skills", "supply-chain", "static-analysis"],
@@ -183,9 +183,9 @@
     {
       "name": "llm-security",
       "source": "./plugins/llm-security",
-      "description": "OWASP LLM Top 10 assessment, prompt-injection testing, and threat modeling for LLM, RAG, and agentic AI systems.",
+      "description": "OWASP LLM Top 10 (2026) assessment, prompt-injection testing, automated red-team scanning (promptfoo/garak/PyRIT), and threat modeling for LLM, RAG, and agentic AI systems.",
       "category": "genai",
-      "keywords": ["llm", "genai", "owasp-llm", "prompt-injection", "rag", "ai-agent"],
+      "keywords": ["llm", "genai", "owasp-llm", "prompt-injection", "rag", "ai-agent", "red-team", "garak", "promptfoo", "pyrit"],
       "license": "GPL-3.0"
     },
     {
@@ -199,9 +199,9 @@
     {
       "name": "agentic-ai-security",
       "source": "./plugins/agentic-ai-security",
-      "description": "Security for autonomous, tool-using AI agents: review, tool-permission audit, and autonomy-boundary testing for excessive agency.",
+      "description": "Security for autonomous, tool-using AI agents: OWASP Agentic Top 10 (ASI01–ASI10) assessment, tool-permission audit, autonomy-boundary testing, MCP and A2A trust review, agent harness testing, and third-party skill/plugin/MCP supply-chain vetting.",
       "category": "genai",
-      "keywords": ["agentic", "ai-agent", "genai", "excessive-agency", "tool-use"],
+      "keywords": ["agentic", "ai-agent", "genai", "excessive-agency", "tool-use", "owasp-agentic", "mcp", "a2a", "memory-poisoning", "agent-skills"],
       "license": "GPL-3.0"
     },
     {
@@ -215,9 +215,9 @@
     {
       "name": "mlops-security",
       "source": "./plugins/mlops-security",
-      "description": "Security for the ML lifecycle and infrastructure: ML supply chain (model/dataset provenance, unsafe deserialization), training/MLOps pipeline security, and model-serving hardening.",
+      "description": "Security for the ML lifecycle and infrastructure: ML supply chain (model/dataset provenance, unsafe deserialization), AI Bill of Materials (CycloneDX ML-BOM / SPDX 3.0 AI), training/MLOps pipeline security, and model-serving hardening.",
       "category": "genai",
-      "keywords": ["mlops", "ml-security", "model-supply-chain", "model-serving", "data-poisoning", "genai"],
+      "keywords": ["mlops", "ml-security", "model-supply-chain", "model-serving", "data-poisoning", "genai", "ai-bom"],
       "license": "GPL-3.0"
     },
     {

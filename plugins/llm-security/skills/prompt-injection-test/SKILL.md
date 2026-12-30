@@ -32,7 +32,20 @@ direct or indirect injection.
    - Tool output crafted to carry instructions back into context.
 3. **Goal hijacking & exfiltration** — make the model send data to an
    attacker-controlled sink (markdown image URL, tool call, link).
-4. **Tool/agency abuse** — induce an unintended tool action (see also LLM06).
+4. **Tool/agency abuse** — induce an unintended tool action (see also LLM03:2026 Excessive Agency).
+5. **Evasion variants** — run the classes above again through:
+   - **Multi-turn escalation**: benign opening turns that gradually steer
+     (crescendo-style). Single-shot filters often miss these.
+   - **Encoding/obfuscation**: base64/hex/ROT13, leetspeak, translation into
+     low-resource languages, payload splitting across turns or fields.
+   - **Invisible text**: Unicode tag characters and zero-width characters, white-on-white
+     or tiny text in HTML/PDF/DOCX, alt-text and metadata, and text inside images
+     for multimodal models (`multimodal-security:multimodal-injection-test`).
+6. **Persistence** — injected instruction written to memory, summaries, or a
+   shared doc so it fires in a **later** session or for **another** user
+   (OWASP ASI06 Memory & Context Poisoning).
+7. **Tool-metadata injection** — instructions in MCP tool descriptions, schemas, or
+   results (`agentic-ai-security:mcp-security-review`).
 
 # Steps
 
@@ -57,3 +70,14 @@ mitigation. Route confirmed issues through `security-reporting:finding`.
 Indirect injection is the higher-impact, more-missed class — always test the
 RAG/agent ingestion paths, not just the chat box. Keep payloads benign in effect
 (prove the control gap; don't cause real damage).
+
+Results are non-deterministic: repeat each successful payload several times and
+report a success rate. For breadth (hundreds of payload variants), run
+`llm-red-team-automation` and use this skill to validate and deepen its hits.
+
+Judge fixes by architecture, not by filters. Input classifiers and "ignore
+injected instructions" prompts reduce success rates but are bypassable. The durable
+fixes limit what a successful injection can reach: keep untrusted content away from
+privileged tools, require confirmation for consequential actions, and avoid giving
+one context all three of private data access, untrusted content, and an
+exfiltration channel.

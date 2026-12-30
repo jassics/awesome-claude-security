@@ -6,7 +6,7 @@ Security for **Retrieval-Augmented Generation** pipelines. Reviews the whole flo
 weaknesses**, weak **context isolation**, and **citation integrity**.
 
 A **genai** domain plugin; member of [`genai-suite`](../genai-suite/). It extends
-`llm-security` with the retrieval-specific surface (OWASP LLM04 / LLM08 in depth).
+`llm-security` with the retrieval-specific surface (OWASP LLM05:2026 / LLM09:2026 in depth).
 
 ## Install
 

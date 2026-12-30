@@ -40,7 +40,7 @@ too slow.
 
 ## If the repo itself runs Claude Code
 If `.claude/`, `.mcp.json`, or agent/skill configs are present and changed,
-flag `claude-config-security:config-security-scan` as relevant — a misconfigured
+flag `agent-config-security:config-security-scan` as relevant — a misconfigured
 AI-agent setup is itself an attack surface.
 
 ## Working style
